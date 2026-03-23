@@ -1,0 +1,555 @@
+/* 1) Cargar Arimo desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap');
+
+/* 2) Actualizar la variable --font para usar Arimo */
+
+:root {
+    --panel: #ffffff;
+    --ink: #bf12bb;
+    --muted: #6c7a89;
+    --blue: #17a8e6;
+    --red: #ef4a46;
+    --border: #e3e8ef;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(15, 27, 43, .08);
+    --font: 'Arimo'
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    background: none;
+    font-family: var(--font);
+}
+
+body {
+    background-image: url(imagen/fondo.jpg);
+    background-size: cover;
+    /* cubrir toda la pantalla */
+    background-position: center;
+    /* centrada */
+    background-repeat: no-repeat;
+    /* sin repetir */
+    background-attachment: fixed;
+    /* efecto fijo al hacer scroll */
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: #fff;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.tb-left {
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+.tb-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    cursor: pointer
+}
+
+.tb-logomps {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    cursor: pointer
+}
+
+.tile .track {
+    opacity: .95;
+    text-align: center;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+
+.tb-title h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: .5px
+}
+
+.tb-sub {
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.tb-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600
+}
+
+.place-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #1e88e5;
+    display: inline-block
+}
+
+.clock {
+    margin-left: 12px;
+    color: #64748b;
+    font-variant-numeric: tabular-nums
+}
+
+/* Rows */
+.row {
+    gap: 16px;
+    max-width: 1600px;
+    margin: 16px auto;
+    padding: 0 12px;
+    display: grid;
+}
+
+.row-top {
+    grid-template-columns: 1fr 1fr
+}
+
+/* 50 / 50 */
+.row-bottom {
+    grid-template-columns: 1fr
+}
+
+/* Video card */
+.videoCard {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px;
+}
+
+.videoFrame {
+    aspect-ratio: 16/9;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+}
+
+.videoFrame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block
+}
+
+/* Tiles (paneles rotativos) */
+.tilesCard {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tilesHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.tilesHeader h2 {
+    margin: 0;
+    font-size: 20px;
+    text-transform: uppercase
+}
+
+.dots {
+    display: flex;
+    gap: 8px
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #cfd8e3;
+    border: none;
+    cursor: pointer
+}
+
+.dot.active {
+    background: #1e88e5
+}
+
+.tilesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 6px;
+    flex: 1;
+    align-content: stretch;
+    align-items: stretch;
+    /* <- estira tarjetas a la altura del grid */
+}
+
+.tile .timer {
+    margin-top: 6px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+}
+
+.tile .timer.warn {
+    color: #f59e0b;
+}
+
+/* < 2:00 */
+.tile .timer.danger {
+    color: #ef4444;
+}
+
+/* < 0:30 */
+
+
+/* Por categoría */
+.tilesGrid.cockpit {
+    grid-template-columns: repeat(4, 1fr)
+}
+
+.tilesGrid.f1vr {
+    grid-template-columns: 1fr
+}
+
+/* Tarjeta (centrado vertical y horizontal de TODOS los hijos) */
+.tile {
+    display: grid;
+    grid-template-rows: auto auto auto auto auto;
+    /* icono, nombre, pista, best, label */
+    justify-items: center;
+    /* centra horizontal */
+    align-content: center;
+    /* centra vertical el conjunto */
+    row-gap: 10px;
+    background: var(--blue);
+    border-radius: 14px;
+    color: #fff;
+    padding: 20px;
+    min-height: 260px;
+    /* ajústalo si quieres más alta */
+    text-align: center;
+}
+
+/* Ajustes de tamaños/espaciados del contenido */
+.tile-icon {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.tile .name {
+    font-weight: 800;
+    letter-spacing: .3px;
+    margin: 0;
+    /* evita empujes extra */
+}
+
+.tile .track {
+    opacity: .9;
+    margin: 0;
+    /* evita empujes extra */
+}
+
+.tile .best {
+    font-family: var(--font);
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.tile .label {
+    opacity: .9;
+    margin: 0;
+}
+
+.tile.off {
+    opacity: .6;
+    filter: grayscale(.1);
+}
+
+.tile.off .track,
+.tile.off .best {
+    opacity: .3;
+}
+
+
+/* Strip title */
+.strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+}
+
+.strip-title {
+    font-weight: 900;
+    letter-spacing: .3px
+}
+
+/* Tablas Top3 */
+.tables3 {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.tableCard {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.tHead {
+    padding: 10px 14px;
+    font-weight: 900;
+    border-bottom: 2px solid var(--border)
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+thead th {
+    background: var(--blue);
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .06em;
+    padding: 10px;
+    text-align: left
+}
+
+tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #f0f3f7
+}
+
+tbody tr:last-child td {
+    border-bottom: none
+}
+
+tbody td:nth-child(2) {
+    font-family: var(--font);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800
+}
+
+
+/* === Footer fijo al fondo, en una sola línea === */
+.site-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    background: #111922;
+    color: #e5e7eb;
+    font-size: 0.9rem;
+    /* borde/blur opcional */
+    border-top: 1px solid #1f2937;
+    backdrop-filter: saturate(1.2) blur(4px);
+    /* respeta “notch” en móviles */
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.site-footer .wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    white-space: nowrap;
+    /* una sola línea */
+    overflow: auto;
+    /* scroll horizontal si no cabe */
+}
+
+.site-footer p {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.site-footer .credits {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    list-style: none;
+}
+
+.site-footer .credits li {
+    display: inline;
+}
+
+/* separador entre items */
+.site-footer .credits li+li::before {
+    content: "•";
+    margin: 0 .5rem 0 .25rem;
+    opacity: .7;
+}
+
+.site-footer a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.countdown {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    /* celeste */
+    letter-spacing: .02em;
+}
+
+.countdown.warn {
+    color: #f59e0b;
+}
+
+/* amarillo < 2min */
+.countdown.danger {
+    color: #ef4444;
+}
+
+/* rojo < 30s */
+
+/* --- Botones de icono + dropdown del menú --- */
+.icon-btn {
+    background: transparent;
+    border: 0;
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+#appMenuWrap {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    z-index: 9999;
+    background: #1a1a1a;
+    color: #eaeaea;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    min-width: 220px;
+    padding: 6px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+
+.dropdown.hidden {
+    display: none;
+}
+
+.dropdown a {
+    display: block;
+    padding: 8px 10px;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 8px;
+}
+
+/* --- Menú de apps --- */
+.appmenu {
+  position: absolute;
+  top: 58px;               /* debajo del topbar */
+  right: 14px;
+  background: #0f172a;     /* negro/eje mall */
+  color: #e5e7eb;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3);
+  min-width: 210px;
+  padding: 8px;
+  z-index: 50;
+}
+.appmenu.hidden { display: none; }
+.appmenu a {
+  display: block;
+  padding: 10px 12px;
+  color: #e5e7eb;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.appmenu a:hover {
+  background: #111827;
+}
+
+
+.dropdown a:hover {
+    background: #242424;
+}
+
+.dropdown hr {
+    border: 0;
+    border-top: 1px solid #2a2a2a;
+    margin: 6px 0;
+}
+
+/* Responsive */
+@media (max-width:1200px) {
+    .row-top {
+        grid-template-columns: 1fr
+    }
+
+    .tilesGrid {
+        grid-template-columns: repeat(3, 1fr)
+    }
+}
+
+@media (max-width:820px) {
+    .tables3 {
+        grid-template-columns: 1fr
+    }
+
+    .tilesGrid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .tilesGrid.cockpit {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}

@@ -1,0 +1,371 @@
+/* ====== Tipografía ====== */
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap');
+
+/* ====== Variables ====== */
+:root {
+    /* Colores base (oscuro) */
+    --bg: #0b0c10;
+    --text: #ffffff;
+
+    /* Paneles */
+    --panel: #111922;
+    --panel-border: #008c45;
+
+    /* Acentos */
+    --accent: #ed1c24;
+    /* encabezados de tablas */
+    --blue: #17a8e6;
+    /* tiles si usas */
+    --red: #ef4a46;
+    --muted: #6c7a89;
+
+    /* UI */
+    --border: #e3e8ef;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(15, 27, 43, .08);
+
+    /* Tipografías */
+    --font: 'Arimo', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --digits-font: 'Arimo', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Layout */
+    --gap: 16px;
+
+    /* Tamaños */
+    --title: 48px;
+    /* H1 banner */
+    --h2: 32px;
+    /* títulos tarjetas */
+
+    /* “En vivo” */
+    --live-font: 28px;
+    --live-row: 70px;
+
+    /* Logo banner / topbar */
+    --logo-size: 48px;
+
+    /* Top 5 */
+    --cell-font: 32px;
+    --row-h: 76px;
+}
+
+/* ====== Reset base ====== */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+}
+
+/* ====== TOPBAR (idéntico al del 2º CSS) ====== */
+.topbar {
+    position: sticky;
+    /* fija al hacer scroll */
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #111922;
+    /* barra blanca como en el otro style */
+    color: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+/* Necesario para posicionar el menú desplegable relativo al topbar */
+.topbar {
+    position: sticky;
+}
+
+.topbar {
+    position: relative;
+}
+
+.tb-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.tb-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.tb-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    cursor: pointer;
+    /* ← logo IZQ resetea */
+}
+
+.tb-logomps {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    cursor: pointer;
+    /* ← logo DER abre menú */
+}
+
+.tb-title h1 {
+    margin: 0;
+    /* no centrar el título */
+    font-size: 28px;
+    letter-spacing: .5px;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.tb-sub {
+    font-size: 13px;
+    color: #888888;
+}
+
+/* ====== MENÚ de apps (una sola definición, sin duplicados) ====== */
+.appmenu {
+    position: absolute;
+    top: 58px;
+    /* debajo del topbar */
+    right: 14px;
+    background: #0f172a;
+    color: #e5e7eb;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+    min-width: 210px;
+    padding: 8px;
+    z-index: 200;
+    /* por encima del topbar */
+}
+
+.appmenu.hidden {
+    display: none;
+}
+
+.appmenu a {
+    display: block;
+    padding: 10px 12px;
+    color: #e5e7eb;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.appmenu a:hover {
+    background: #111827;
+}
+
+/* ====== Utilidades ====== */
+.mono {
+    font-family: var(--digits-font);
+    letter-spacing: .5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 10px var(--gap);
+}
+
+/* ====== Banner / título ====== */
+.title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    line-height: 1.1;
+    font-size: var(--title);
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: var(--text);
+}
+
+.titleLogo {
+    width: var(--logo-size);
+    height: var(--logo-size);
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+/* ====== Layout principal ====== */
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+/* ====== Tarjetas ====== */
+.card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    padding: 18px;
+}
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: var(--h2);
+    font-weight: 800;
+    color: #fff;
+}
+
+/* ====== Tablas ====== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* En vivo */
+.liveTable thead th {
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 12px;
+    letter-spacing: .3px;
+    text-align: left;
+    font-weight: 700;
+    font-size: calc(var(--live-font) - 2px);
+}
+
+.liveTable tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #1c2a39;
+    font-size: var(--live-font);
+    font-weight: 400;
+    height: var(--live-row);
+    vertical-align: middle;
+}
+
+/* Top 5 */
+.bigTable thead th {
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 14px;
+    letter-spacing: .3px;
+    text-align: left;
+    font-weight: 800;
+    font-size: calc(var(--cell-font) - 2px);
+}
+
+.bigTable tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #1c2a39;
+    font-size: var(--cell-font);
+    font-weight: 400;
+    height: var(--row-h);
+    vertical-align: middle;
+}
+
+.bigTable tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, .02);
+}
+
+.bigTable tbody td:last-child {
+    font-variant-numeric: tabular-nums;
+}
+
+.colPos {
+    width: 80px;
+}
+
+.colBest {
+    width: 220px;
+    text-align: left;
+}
+
+/* ====== Footer (si lo usas) ====== */
+.site-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    background: #111922;
+    color: #e5e7eb;
+    font-size: .9rem;
+    border-top: 1px solid #1f2937;
+    backdrop-filter: saturate(1.2) blur(4px);
+    padding-bottom: max(.75rem, env(safe-area-inset-bottom));
+}
+
+.site-footer .wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: .75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    white-space: nowrap;
+    overflow: auto;
+}
+
+.site-footer p {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.site-footer .credits {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    list-style: none;
+}
+
+.site-footer .credits li+li::before {
+    content: "•";
+    margin: 0 .5rem 0 .25rem;
+    opacity: .7;
+}
+
+.site-footer a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ====== Countdown (si lo usas) ====== */
+.countdown {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    letter-spacing: .02em;
+}
+
+.countdown.warn {
+    color: #f59e0b;
+}
+
+.countdown.danger {
+    color: #ef4444;
+}
+
+/* ====== Responsive ====== */
+@media (min-width:1900px) {
+    :root {
+        --title: 56px;
+        --h2: 36px;
+        --live-font: 32px;
+        --live-row: 78px;
+        --cell-font: 36px;
+        --row-h: 84px;
+        --logo-size: 48px;
+    }
+}
